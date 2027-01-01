@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meal Planner Printable Generator — Free Weekly Meal Planner + Grocery List | WeekPlate</title><meta name="description" content="Free printable weekly meal planner generator: plan breakfast, lunch, dinner and snacks, auto-build a grocery list, then print or download PDF/PNG. No sign-up.">
+<link rel="canonical" href="https://huain12.github.io/meal-planner-printable/"><meta name="theme-color" content="#b3402a">
+<meta property="og:type" content="website"><meta property="og:title" content="Meal Planner Printable Generator — Free Weekly Meal Planner + Grocery List | WeekPlate">
+<meta property="og:description" content="Free printable weekly meal planner generator: plan breakfast, lunch, dinner and snacks, auto-build a grocery list, then print or download PDF/PNG. No sign-up."><meta property="og:url" content="https://huain12.github.io/meal-planner-printable/">
+<meta property="og:image" content="https://huain12.github.io/meal-planner-printable/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Meal Planner Printable Generator — Free Weekly Meal Planner + Grocery List | WeekPlate">
+<meta name="twitter:description" content="Free printable weekly meal planner generator: plan breakfast, lunch, dinner and snacks, auto-build a grocery list, then print or download PDF/PNG. No sign-up."><meta name="twitter:image" content="https://huain12.github.io/meal-planner-printable/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQZFM4MF0B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQZFM4MF0B');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Meal Planner Printable Generator \u2014 Free Weekly Meal Planner + Grocery List | WeekPlate", "description": "Free printable weekly meal planner generator: plan breakfast, lunch, dinner and snacks, auto-build a grocery list, then print or download PDF/PNG. No sign-up.", "url": "https://huain12.github.io/meal-planner-printable/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this meal planner printable really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The planner, grocery list, print, PDF and PNG are all free with no account. Downloads show one ad first, then the download button activates."}}, {"@type": "Question", "name": "How does the automatic grocery list work?", "acceptedAnswer": {"@type": "Answer", "text": "Write ingredients after a | in any meal box, separated by commas. They are collected once each and grouped by supermarket section on the second sheet."}}, {"@type": "Question", "name": "What paper size should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "Choose US Letter in the USA and Canada, and A4 in the UK, Australia and most of Europe. Print in landscape for the biggest writing space."}}, {"@type": "Question", "name": "Does my meal plan save?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it saves in your own browser on this device. Nothing is uploaded to a server."}}]}</script></head><body><header class="site"><a class="logo" href="index.html">Week<span>Plate</span></a>
+<nav><a href="index.html">Meal Planner</a><a href="weekly-meal-planner.html">Weekly</a><a href="family-meal-planner.html">Family</a><a href="grocery-list.html">Grocery List</a><a href="how-to.html">How to Use</a></nav>
+<button id="themeBtn" type="button">Dark / Light</button></header><main><h1>Meal Planner Printable Generator</h1>
+<p class="lede">Plan breakfast, lunch, dinner and snacks for the whole week, then print a clean meal planner plus an automatic grocery list. Free, no sign-up, works on phone and computer.</p>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<section class="card" aria-label="Meal planner tool">
+<div class="controls">
+<label>Planner title<input id="title" value="Our Family Week" maxlength="60"></label>
+<label>Week of<input id="week" type="text" placeholder="e.g. Jan 5 – Jan 11"></label>
+<label>Theme<select id="theme"><option value="tomato">Tomato Kitchen</option><option value="sage">Sage Garden</option><option value="navy">Navy Bistro</option><option value="berry">Berry Table</option><option value="teal">Teal Market</option></select></label>
+<label>Paper size<select id="paper"><option value="letter">US Letter (USA / Canada)</option><option value="a4">A4 (UK / Australia / Europe)</option></select></label>
+</div>
+<div class="presets"><strong>Start from a preset:</strong>
+<button class="btn alt" type="button" data-preset="family">Family Week</button>
+<button class="btn alt" type="button" data-preset="healthy">Healthy Week</button>
+<button class="btn alt" type="button" data-preset="budget">Budget Week</button>
+<button class="btn ghost" id="clearBtn" type="button">Clear all</button></div>
+<p class="note"><strong>Grocery trick:</strong> write ingredients after a <strong>|</strong> in any meal — for example <em>Pasta | pasta, tomatoes, cheese</em> — and they are collected, sorted by shop section and added to your grocery list automatically. Only the meal name shows on the planner.</p>
+<div class="meal-grid" id="mealGrid"></div>
+<label style="margin-top:14px">Extra grocery items (one per line or comma separated)
+<textarea id="extra" rows="3" placeholder="coffee, paper towels, dish soap"></textarea></label>
+<p id="groceryCount" aria-live="polite"></p>
+<div class="actions">
+<button class="btn" id="printBtn" type="button">Print both sheets</button>
+<button class="btn" id="pdfBtn" type="button">Download PDF (2 pages)</button>
+<button class="btn ghost" id="pngBtn" type="button">Download PNG</button></div>
+<p>Your plan saves automatically in this browser, so it is still here when you come back next week.</p>
+</section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<h2>Your weekly meal planner</h2><canvas class="sheet" id="plannerCanvas" width="1400" height="990"></canvas>
+<h2>Your automatic grocery list</h2><canvas class="sheet" id="groceryCanvas" width="1400" height="990"></canvas>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<h2>Why plan meals on paper?</h2>
+<p>A printed weekly meal planner on the fridge ends the daily “what is for dinner?” question. Everyone in the house can see the plan, leftovers get used on purpose instead of forgotten, and one organised grocery trip replaces several small expensive ones. Families who plan usually waste less food because ingredients are bought for specific meals.</p>
+<div class="cols">
+<div class="card"><h3>Breakfast, lunch, dinner, snacks</h3><p>Four rows for every day, Monday to Sunday, so school lunches and after-school snacks are planned too — not just dinners.</p></div>
+<div class="card"><h3>Grocery list builds itself</h3><p>Ingredients written after a | are gathered, duplicates removed, and grouped into Produce, Meat &amp; Seafood, Dairy &amp; Eggs, Bakery, Frozen and Pantry.</p></div>
+<div class="card"><h3>Print, PDF or PNG</h3><p>Print both sheets straight away, save a two-page PDF, or download the planner as a PNG to share with family.</p></div>
+</div>
+<script src="assets/app.js"></script>
+<div id="gate" hidden><div class="gate-box"><h2>Your download is free</h2>
+<p>One ad opens first, then your download button becomes active. Come back to this tab after the ad.</p>
+<button class="btn" id="step1" type="button">Step 1: Open Ad &amp; Continue</button>
+<button class="btn alt" id="step2" type="button" disabled>Step 2: Download Now</button>
+<button class="btn ghost" id="gateClose" type="button">Cancel</button></div></div><h2>Frequently asked questions</h2><h3>Is this meal planner printable really free?</h3><p>Yes. The planner, grocery list, print, PDF and PNG are all free with no account. Downloads show one ad first, then the download button activates.</p><h3>How does the automatic grocery list work?</h3><p>Write ingredients after a | in any meal box, separated by commas. They are collected once each and grouped by supermarket section on the second sheet.</p><h3>What paper size should I choose?</h3><p>Choose US Letter in the USA and Canada, and A4 in the UK, Australia and most of Europe. Print in landscape for the biggest writing space.</p><h3>Does my meal plan save?</h3><p>Yes, it saves in your own browser on this device. Nothing is uploaded to a server.</p><div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div></main><footer><p><strong>WeekPlate</strong> — free printable weekly meal planner with automatic grocery list.</p>
+<p><a href="index.html">Meal Planner</a><a href="how-to.html">How to Use</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></p>
+<p>Print at home on US Letter or A4. No account needed.</p></footer>
+<script src="assets/theme.js"></script><script src="assets/ads.js"></script></body></html>
